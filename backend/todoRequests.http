@@ -1,0 +1,17 @@
+### Add first todo
+POST http://localhost:5000/add-task
+Content-Type: application/json
+
+{
+    "text": "Hello today is my MERN interview.",
+    "completed": true
+}
+
+### Get all todos
+GET http://localhost:5000/
+
+### Get all tasks
+GET http://localhost:5000/tasks
+
+
+# GET http://localhost:5000/add-task

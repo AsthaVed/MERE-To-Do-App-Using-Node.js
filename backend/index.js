@@ -1,0 +1,93 @@
+import express from "express"
+// Express helps you create a server and build APIs easily
+// Think of Express as a tool to handle requests (like GET, POST, PUT, DELETE)
+import dotenv from "dotenv";
+import connectDB from "./config/dbconfig.js";
+import Todo from "./models/todoModel.js";
+import cors from "cors"
+
+
+dotenv.config();
+// To .env file ke values process.env me store ho jati hain.
+connectDB();
+
+const app = express();
+// app is your server instance
+// It gives you functions like app.get(), app.post(), etc.
+
+app.use(express.json());  
+// jo bhi data hum form or api se get krte h vo directly nhi kr skte soo we need to use middleware
+// console.log('📁 Collection Names:', Todo.collection.name); 
+app.use(cors())
+
+
+
+app.post("/add-task", async (req, res) => {
+    try{
+        const todo = await Todo.create(req.body);
+        res.status(200).json(todo);
+    }catch(err){
+        res.status(500).json({message: err.message})
+    }
+})
+
+app.get("/tasks", async (req,res) => {
+    try{
+        const tasks = await Todo.find().sort({createdAt: -1})  // latest first
+        res.status(200).json(tasks);
+    }catch(err){
+        res.status(500).json({message: err.message})
+    }
+})
+
+app.delete("/delete/:id", async (req, res) => {
+    const id = req.params.id;
+    try{
+        await Todo.findByIdAndDelete(id);
+        res.status(200).json({message: "Task Delete"})
+    }catch(err){
+        res.status(500).json({message: err.message})
+    }
+})
+
+
+app.get("/task/:id", async (req, res)=> {
+    const id = req.params.id;
+    try{
+       const result = await Todo.findById(id)  //findOne or findById
+       if (!result) return res.status(404).json({ message: "Task not found" });
+       res.status(200).json(result)
+    }catch(err){
+        res.status(500).json({message: err.message})
+    }
+})
+
+app.put("/update-task/:id", async (req, res) => {
+    try{
+        const task = await Todo.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    res.json(task);
+    }catch(err){
+        res.status(500).json({message: err.message})
+    }
+})
+
+//test api
+app.get("/", (req, res) => {
+    res.send({
+        message: "Basic api done",
+        success: true
+    })
+})
+// This line creates a GET API route for the URL
+// "/" means home route
+// (req, res) — request and response objects
+// res.send({...}) sends JSON response to browser / Postman
+
+app.listen(process.env.PORT, () =>
+  console.log(`🚀 Server running on port ${process.env.PORT}`))
+// Starts server on port 3200
+// So your API will run at
+
+
+// browser me ek feature hota h if ek website dusri website ko request krti h toh cors issue aayega because of security
+// npm i cors
