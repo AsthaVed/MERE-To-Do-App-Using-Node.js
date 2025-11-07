@@ -71,6 +71,18 @@ app.put("/update-task/:id", async (req, res) => {
     }
 })
 
+app.delete("/delete-all", async (req, res) => {
+    try{
+        const {selectedIds} = req.body;
+        // Delete all tasks whose _id is in selectedIds array
+    await Todo.deleteMany({ _id: { $in: selectedIds } });
+        // console.log("seletedIds", seletedIds)
+        res.status(200).json({ message: "Selected tasks deleted successfully" });
+    }catch(err){
+        res.status(500).json({message: err.message})
+    }
+})
+
 //test api
 app.get("/", (req, res) => {
     res.send({
@@ -85,7 +97,7 @@ app.get("/", (req, res) => {
 
 app.listen(process.env.PORT, () =>
   console.log(`🚀 Server running on port ${process.env.PORT}`))
-// Starts server on port 3200
+// Starts server on port 5000
 // So your API will run at
 
 
