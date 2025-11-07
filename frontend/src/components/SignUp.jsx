@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-function SignUp() {
+function SignUp({setLogin}) {
   const [signUpForm, setSignUpForm] = useState({
     name: "",
     email: "",
@@ -33,6 +33,7 @@ function SignUp() {
             console.log("signup", res.data);
             document.cookie=`token=${res.data.token}`
             localStorage.setItem('login', signUpForm.email)
+            setLogin(true)
             alert(res.data.msg)
             navigate("/")
         }else{
@@ -102,7 +103,12 @@ function SignUp() {
             <button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 font-medium py-3 px-6 rounded-lg text-white">
               SignUp
             </button>
-            <Link to="/login">Login</Link>
+          </div>
+          <div>
+            <p className="text-center text-gray-600 text-sm">
+              Already have an account?{" "}
+              <Link to="/login" className="text-blue-600 font-semibold hover:underline">Login</Link>
+            </p>
           </div>
         </form>
       </div>

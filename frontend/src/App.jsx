@@ -13,16 +13,17 @@ import Protected from './components/Protected'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [login, setLogin] = useState(() => !!localStorage.getItem("login"));
 
   return (
     <>
-    <Navbar />
+    <Navbar  login={login} setLogin={setLogin} />
     <Routes>
       <Route path='/' element={<Protected><TaskLists /></Protected>} />
       <Route path='/add' element={<Protected><AddTask /></Protected>} />
       <Route path='/update/:id' element={<Protected><UpdateTask /></Protected>} />
-      <Route path='/signup' element={<SignUp />} />
-      <Route path='/login' element={<Login />} />
+      <Route path='/signup' element={<SignUp setLogin={setLogin} />} />
+      <Route path='/login' element={<Login setLogin={setLogin} />} />
     </Routes>
     </>
   )

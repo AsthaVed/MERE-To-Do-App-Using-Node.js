@@ -2,18 +2,12 @@ import { useEffect } from 'react';
 import { useState } from 'react'
 import {Link, Navigate} from 'react-router-dom'
 
-export default function Navbar() {
-    const [login, setLogin] = useState(false);
-
-    useEffect(() => {
-        if(localStorage.getItem('login')){
-            setLogin(true)
-        }
-    }, [])
-    console.log("loginn", login)
+export default function Navbar({ login, setLogin }) {
+   
 
     const handleLogout = () => {
         localStorage.removeItem('login')
+        setLogin(false); // Update state immediately
         return <Navigate to="/login" replace />
     }
     return(

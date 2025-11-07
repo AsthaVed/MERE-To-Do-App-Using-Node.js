@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-function Login() {
+function Login({ setLogin }) {
   const [loginForm, setLoginForm] = useState({
     email: "",
     password: "",
@@ -12,11 +12,11 @@ function Login() {
   const navigate = useNavigate();
   const API_URL = import.meta.env.VITE_REACT_APP_API_URL;
 
-  useEffect(()=> {
-    if(localStorage.getItem('login')){
-      navigate("/")
+  useEffect(() => {
+    if (localStorage.getItem("login")) {
+      navigate("/");
     }
-  })
+  });
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -25,23 +25,22 @@ function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("LoginForm", loginForm)
-    try{
-        const res = await axios.post(`${API_URL}/login`, loginForm);
-        if(res.data.success){
-            console.log("res",res.data)
-            document.cookie=`token=${res.data.token}`
-            localStorage.setItem('login', loginForm.email)
-            window.dispatchEvent(new Event("storage")); // force UI update
-            alert(res.data.msg)
-            navigate("/")
-        }else{
-          alert(res.data.msg)
-        }
-
-    }catch(err){
-        console.log("Error:", err.response?.data || err.message);
-        alert(err.response.data.msg)
+    console.log("LoginForm", loginForm);
+    try {
+      const res = await axios.post(`${API_URL}/login`, loginForm);
+      if (res.data.success) {
+        console.log("res", res.data);
+        document.cookie = `token=${res.data.token}`;
+        localStorage.setItem("login", loginForm.email);
+        setLogin(true); // Update state immediately
+        alert(res.data.msg);
+        navigate("/");
+      } else {
+        alert(res.data.msg);
+      }
+    } catch (err) {
+      console.log("Error:", err.response?.data || err.message);
+      alert(err.response.data.msg);
     }
   };
 
@@ -88,10 +87,23 @@ function Login() {
           </div>
 
           <div className="flex justify-center">
-            <button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 font-medium py-3 px-6 rounded-lg text-white">
+            <button
+              type="submit"
+              className="w-full bg-blue-600 hover:bg-blue-700 font-medium py-3 px-6 rounded-lg text-white"
+            >
               Login
             </button>
-            <Link to="/signup">SignUp</Link>
+          </div>
+          <div>
+            <p className="text-center text-gray-600 text-sm">
+              Don't have an account?{" "}
+              <Link
+                to="/signup"
+                className="text-blue-600 font-semibold hover:underline"
+              >
+                Create Account
+              </Link>
+            </p>
           </div>
         </form>
       </div>

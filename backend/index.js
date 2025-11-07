@@ -149,7 +149,7 @@ app.put("/update-task/:id", verifyJWTToken, async (req, res) => {
     const task = await Todo.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
     });
-    res.json(task);
+    res.json({msg: "Update Task Successfully!", success: true});
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
@@ -189,7 +189,6 @@ function verifyJWTToken(req, res, next) {
     console.log(decoded);
   });
 }
-
 
 app.listen(process.env.PORT, () =>
   console.log(`🚀 Server running on port ${process.env.PORT}`)

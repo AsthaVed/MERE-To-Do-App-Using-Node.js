@@ -25,6 +25,9 @@ function TaskLists() {
     }
 
     const handleDelete = async (id) => {
+      const confirmDelete = window.confirm("Are you sure you want to delete this task?");
+
+  if (!confirmDelete) return; // user ne 'Cancel' dabaya
         try{
             const res = await axios.delete(`${API_URL}/delete/${id}`, {withCredentials: 'include'});
             console.log("delete", res);
@@ -61,6 +64,9 @@ function TaskLists() {
         alert("Please select at least one task");
         return;
       }
+      const confirmDelete = window.confirm("Are you sure you want to delete all this task?");
+
+  if (!confirmDelete) return; // user ne 'Cancel' dabaya
       try{
       await axios.delete(`${API_URL}/delete-all`, { data: { selectedIds: selectedTask }, withCredentials: 'include'});
 
