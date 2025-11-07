@@ -13,5 +13,14 @@ GET http://localhost:5000/
 ### Get all tasks
 GET http://localhost:5000/tasks
 
+### Add first todo
+POST http://localhost:5000/signup
+Content-Type: application/json
+
+{
+    "email": "astha@gmail.com",
+    "password": "12345"
+}
+
 
 # GET http://localhost:5000/add-task

@@ -4,7 +4,9 @@ import express from "express"
 import dotenv from "dotenv";
 import connectDB from "./config/dbconfig.js";
 import Todo from "./models/todoModel.js";
+import User from "./models/userModels.js";
 import cors from "cors"
+import jwt from "jsonwebtoken"
 
 
 dotenv.config();
@@ -31,6 +33,75 @@ app.post("/add-task", async (req, res) => {
     }
 })
 
+
+app.post("/signup", async (req, res) => {
+    try{
+        console.log(req.body)
+        // const signup = await signup.create(req.body)
+        // res.status(200).json(signup)
+        const userData = req.body;
+        // console.log(userData)
+        const sign = await User.create(req.body);
+        if(userData.email && userData.password && userData.name){
+            jwt.sign(userData, "google", {expiresIn: '5d'}, (error, token) => {
+            console.log(token)
+            res.status(200).json({
+            success: true,
+            msg: "signup done",
+            token
+        })
+        })
+        }
+    }catch(err){
+        res.status(500).json({
+            message: err.message,
+            success: false
+        })
+    }
+})
+
+app.post("/login", async (req, res) => {
+    try{
+        console.log(req.body);
+        const userData = req.body;
+        if(userData.email && userData.password){
+            const user = await User.findOne({ email: userData.email });
+
+            if(!user){
+                return res.status(400).json({
+                    success: false,
+                    msg: "User not found"
+                });
+            }
+
+            // ✅ Match password
+            if (user.password !== userData.password) {
+                return res.status(400).json({
+                    success: false,
+                    msg: "Incorrect password"
+                });
+            }
+
+            jwt.sign(userData, "google", {expiresIn: '5d'}, (error, token)=>{
+                console.log(token)
+               
+
+            res.status(200).json({
+            success: true,
+            msg: "Login successful",
+            token
+            })
+        })
+        }
+    }catch(err){
+        res.status(500).json({
+            message: err.message,
+            success: false
+        })
+    }
+})
+
+
 app.get("/tasks", async (req,res) => {
     try{
         const tasks = await Todo.find().sort({createdAt: -1})  // latest first
@@ -51,6 +122,7 @@ app.delete("/delete/:id", async (req, res) => {
 })
 
 
+// for update functionality
 app.get("/task/:id", async (req, res)=> {
     const id = req.params.id;
     try{
@@ -82,6 +154,7 @@ app.delete("/delete-all", async (req, res) => {
         res.status(500).json({message: err.message})
     }
 })
+
 
 //test api
 app.get("/", (req, res) => {
