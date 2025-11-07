@@ -9,6 +9,7 @@ import TaskLists from './components/TaskLists'
 import UpdateTask from './components/UpdateTask'
 import SignUp from './components/SignUp'
 import Login from './components/Login'
+import Protected from './components/Protected'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -17,9 +18,9 @@ function App() {
     <>
     <Navbar />
     <Routes>
-      <Route path='/' element={<TaskLists />} />
-      <Route path='/add' element={<AddTask />} />
-      <Route path='/update/:id' element={<UpdateTask />} />
+      <Route path='/' element={<Protected><TaskLists /></Protected>} />
+      <Route path='/add' element={<Protected><AddTask /></Protected>} />
+      <Route path='/update/:id' element={<Protected><UpdateTask /></Protected>} />
       <Route path='/signup' element={<SignUp />} />
       <Route path='/login' element={<Login />} />
     </Routes>

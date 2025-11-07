@@ -1,5 +1,6 @@
 import axios from "axios";
 import React, { useState } from "react";
+import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 function Login() {
@@ -11,6 +12,12 @@ function Login() {
   const navigate = useNavigate();
   const API_URL = import.meta.env.VITE_REACT_APP_API_URL;
 
+  useEffect(()=> {
+    if(localStorage.getItem('login')){
+      navigate("/")
+    }
+  })
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setLoginForm((prev) => ({ ...prev, [name]: value }));
@@ -21,14 +28,20 @@ function Login() {
     console.log("LoginForm", loginForm)
     try{
         const res = await axios.post(`${API_URL}/login`, loginForm);
-        if(res){
-            console.log(res.data)
+        if(res.data.success){
+            console.log("res",res.data)
             document.cookie=`token=${res.data.token}`
+            localStorage.setItem('login', loginForm.email)
+            window.dispatchEvent(new Event("storage")); // force UI update
+            alert(res.data.msg)
             navigate("/")
+        }else{
+          alert(res.data.msg)
         }
 
     }catch(err){
         console.log("Error:", err.response?.data || err.message);
+        alert(err.response.data.msg)
     }
   };
 

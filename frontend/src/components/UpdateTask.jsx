@@ -13,7 +13,7 @@ function UpdateTask() {
     useEffect(()=>{
         const fetchTask = async (id) => {
         try{
-            const res = await axios.get(`${API_URL}/task/${id}`);
+            const res = await axios.get(`${API_URL}/task/${id}`, {withCredentials: 'include'});
             console.log(res.data)
             setForm(res.data)
         }catch(err){
@@ -34,7 +34,7 @@ function UpdateTask() {
         e.preventDefault();
         const API_URL = 'http://localhost:5000';
         try{
-        const res = await axios.put(`${API_URL}/update-task/${id}`, form);
+        const res = await axios.put(`${API_URL}/update-task/${id}`, form, {withCredentials: 'include'});
         console.log("Task Added", res.data)
         navigate("/")
         }catch(err){

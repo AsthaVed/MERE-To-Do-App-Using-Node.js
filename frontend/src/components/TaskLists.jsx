@@ -16,7 +16,7 @@ function TaskLists() {
 
     const fetchTasks = async () => {
         try{
-            let res = await axios.get(`${API_URL}/tasks`);
+            let res = await axios.get(`${API_URL}/tasks`, {withCredentials: 'include'});
             setTaskData(res.data)
             console.log(res.data)
         }catch(err){
@@ -26,7 +26,7 @@ function TaskLists() {
 
     const handleDelete = async (id) => {
         try{
-            const res = await axios.delete(`${API_URL}/delete/${id}`);
+            const res = await axios.delete(`${API_URL}/delete/${id}`, {withCredentials: 'include'});
             console.log("delete", res);
             fetchTasks()
         }catch(err){
@@ -62,7 +62,8 @@ function TaskLists() {
         return;
       }
       try{
-      await axios.delete(`${API_URL}/delete-all`, { data: { selectedIds: selectedTask }});
+      await axios.delete(`${API_URL}/delete-all`, { data: { selectedIds: selectedTask }, withCredentials: 'include'});
+
       setSelectedTask([]);
       fetchTasks()
       }catch(err){

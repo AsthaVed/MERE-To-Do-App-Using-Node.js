@@ -19,7 +19,7 @@ function AddTask() {
         e.preventDefault();
         // const API_URL = 'http://localhost:5000';
         try{
-        const res = await axios.post(`${API_URL}/add-task`, form);
+        const res = await axios.post(`${API_URL}/add-task`, form, {withCredentials: 'include'});
         console.log("Task Added", res.data)
         navigate("/")
         }catch(err){

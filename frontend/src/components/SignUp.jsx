@@ -1,5 +1,6 @@
 import axios from "axios";
 import React, { useState } from "react";
+import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 function SignUp() {
@@ -12,6 +13,12 @@ function SignUp() {
   const [showHide, setShowHide] = useState(false);
   const API_URL = import.meta.env.VITE_REACT_APP_API_URL;
 
+  useEffect(() => {
+    if(localStorage.getItem('login')){
+      navigate('/')
+    }
+  })
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setSignUpForm((prev) => ({ ...prev, [name]: value }));
@@ -22,13 +29,18 @@ function SignUp() {
     // console.log("signup", signUpForm)
     try{
         const res = await axios.post(`${API_URL}/signup`, signUpForm);
-        if(res){
+        if(res.data.success){
             console.log("signup", res.data);
             document.cookie=`token=${res.data.token}`
+            localStorage.setItem('login', signUpForm.email)
+            alert(res.data.msg)
             navigate("/")
+        }else{
+          alert(res.data.msg)
         }
     } catch (err){
         console.log("Error:", err.response?.data || err.message);
+        alert(err.response.data.msg || "Try after sometime")
     }
   };
 
